@@ -14,15 +14,6 @@ Route::get('/', function () {
 })->name('home');
 
 Route::middleware('guest:web')->group(function () {
-    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register'])->name('register.store');
-
-    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.store');
-
-    Route::get('/admin/register', [AdminAuthController::class, 'showRegister'])->name('admin.register');
-    Route::post('/admin/register', [AdminAuthController::class, 'register'])->name('admin.register.store');
-
     Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
     Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login.store');
 });

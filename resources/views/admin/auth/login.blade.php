@@ -76,11 +76,6 @@
                 x-text="submitting ? 'Memproses...' : 'Login Admin'"
             >Login Admin</button>
         </form>
-
-        <p class="mt-4 text-center text-sm text-gray-600">
-            Belum punya akun admin?
-            <a href="{{ route('admin.register') }}" class="font-medium text-blue-600 hover:underline">Register Admin</a>
-        </p>
     </div>
 </div>
 @endsection

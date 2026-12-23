@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -35,35 +34,5 @@ class AdminAuthController extends Controller
         return redirect()->intended(route('admin.dashboard'));
     }
 
-    public function showRegister(): View
-    {
-        return view('admin.auth.register');
-    }
 
-    public function register(Request $request): RedirectResponse
-    {
-        $validated = $request->validate([
-            'firstname' => ['required', 'string', 'max:255'],
-            'lastname' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'username' => ['required', 'string', 'max:255', 'unique:users,username'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
-        ]);
-
-        $admin = User::create([
-            'firstname' => $validated['firstname'],
-            'lastname' => $validated['lastname'],
-            'email' => $validated['email'],
-            'username' => $validated['username'],
-            'password' => $validated['password'],
-            'role' => 'admin',
-        ]);
-
-        $admin->markEmailAsVerified();
-
-        Auth::guard('web')->login($admin);
-        $request->session()->regenerate();
-
-        return redirect()->route('admin.dashboard');
-    }
 }
