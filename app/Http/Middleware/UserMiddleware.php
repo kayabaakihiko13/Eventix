@@ -19,7 +19,7 @@ class UserMiddleware
     {
         // check apakah adalah auth web untuk melakukan login
         if(!auth('web')->check()){
-            return redirect()->route('login');
+            return redirect()->route('admin.login');
         }
 
         $user = auth('web')->user();

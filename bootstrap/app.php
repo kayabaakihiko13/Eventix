@@ -19,7 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->redirectGuestsTo(fn (Request $request) => $request->is('admin', 'admin/*')
             ? route('admin.login')
-            : route('login'));
+            : route('home'));
 
         $middleware->redirectUsersTo(function (Request $request) {
             $user = $request->user();
