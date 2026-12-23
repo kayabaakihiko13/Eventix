@@ -32,8 +32,8 @@
 
     <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div class="rounded-lg bg-white p-6 shadow">
-            <p class="text-sm text-gray-500">Total User</p>
-            <p class="mt-1 text-3xl font-semibold">{{ $usersCount }}</p>
+            <p class="text-sm text-gray-500">Total Crew</p>
+            <p class="mt-1 text-3xl font-semibold">{{ $crewsCount }}</p>
         </div>
 
         <div class="rounded-lg bg-white p-6 shadow">
@@ -42,13 +42,61 @@
         </div>
     </div>
 
-    <section class="mt-6 rounded-lg bg-white p-6 shadow">
-        <div class="flex items-center justify-between">
-            <div>
-                <h3 class="text-lg font-semibold">Kelola Crew</h3>
-                <p class="mt-1 text-sm text-gray-600">Tambah dan kelola data crew Eventix.</p>
-            </div>
-            <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-500">Segera hadir</span>
+    <div class="mt-6 flex items-center justify-between rounded-xl border border-gray-200 bg-white p-6">
+        <div>
+            <h3 class="text-base font-semibold text-gray-900">Kelola Crew</h3>
+            <p class="mt-1 text-sm text-gray-500">Tambah dan kelola data crew Eventix.</p>
+        </div>
+        <a href="{{ route('admin.crews.index') }}"
+           class="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-800">
+            Kelola Sekarang
+        </a>
+    </div>
+
+    <section class="mt-6 overflow-hidden rounded-lg bg-white shadow">
+        <div class="border-b border-gray-200 px-6 py-4">
+            <h3 class="text-lg font-semibold text-gray-900">Daftar Crew</h3>
+            <p class="mt-0.5 text-sm text-gray-500">Daftar akun crew yang terdaftar di Eventix.</p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead class="border-b border-gray-200 bg-gray-50 text-xs uppercase text-gray-500">
+                    <tr>
+                        <th class="px-6 py-3">Nama</th>
+                        <th class="px-6 py-3">Username</th>
+                        <th class="px-6 py-3">Email</th>
+                        <th class="px-6 py-3">No. HP</th>
+                        <th class="px-6 py-3">Identitas</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    @forelse ($crews as $crew)
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900">
+                                {{ trim(($crew->firstname ?? '') . ' ' . ($crew->lastname ?? '')) ?: '-' }}
+                            </td>
+                            <td class="px-6 py-4 text-gray-600">{{ $crew->username ?? '-' }}</td>
+                            <td class="px-6 py-4 text-gray-600">{{ $crew->email }}</td>
+                            <td class="px-6 py-4 text-gray-600">{{ $crew->number_phone ?? '-' }}</td>
+                            <td class="px-6 py-4 text-gray-600">
+                                @if (!empty($crew->identity_file_path))
+                                    <a href="{{ asset('storage/' . $crew->identity_file_path) }}" target="_blank"
+                                       class="font-medium text-gray-900 underline hover:text-gray-700">
+                                        Lihat File
+                                    </a>
+                                @else
+                                    -
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="px-6 py-8 text-center text-gray-500">Belum ada data crew.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
     </section>
 </main>
