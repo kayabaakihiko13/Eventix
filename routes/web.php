@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CrewController;
 use App\Http\Controllers\UserController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
@@ -59,3 +60,13 @@ Route::middleware(['auth:web', 'user', 'verified'])->group(function () {
 Route::middleware(['auth:web', 'admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
 });
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/crews', [CrewController::class, 'index'])->name('crews.index');
+    Route::post('/crews', [CrewController::class, 'store'])->name('crews.store');
+    Route::put('/crews/{crew_id}', [CrewController::class, 'update'])->name('crews.update');
+    Route::delete('/crews/{crew_id}', [CrewController::class, 'destroy'])->name('crews.destroy');
+});
+
+Route::get('/crews',[CrewController::class,'index']);
+Route::post('/crews', [CrewController::class, 'store']);
