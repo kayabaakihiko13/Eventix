@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="flex min-h-screen items-center justify-center p-6">
-    <div class="w-full max-w-md rounded-lg bg-white p-6 shadow">
+    <div class="w-full max-w-md rounded-2xl bg-slate-50 p-6 shadow ring-1 ring-slate-200/70">
         <h1 class="mb-4 text-2xl font-semibold">Verifikasi Email</h1>
 
         @if (session('status'))
