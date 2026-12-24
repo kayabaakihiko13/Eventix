@@ -7,6 +7,7 @@
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
+    @stack('styles')
 </head>
 <body class="min-h-screen bg-gray-100 text-gray-900 antialiased">
     @yield('content')
