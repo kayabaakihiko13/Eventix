@@ -12,39 +12,7 @@
 @endphp
 
 <div class="min-h-screen bg-slate-50 text-slate-900">
-    <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur-xl">
-        <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-indigo-500 to-fuchsia-500 text-white shadow-lg shadow-indigo-500/30">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375Z" />
-                    </svg>
-                </span>
-                <span class="text-lg font-bold tracking-tight text-white">Eventix</span>
-            </a>
-
-            <div class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
-                <a href="{{ route('dashboard') }}" class="text-white">Dashboard</a>
-                <a href="#tiket" class="transition hover:text-white">Tiket Saya</a>
-                <a href="#transaksi" class="transition hover:text-white">Transaksi</a>
-            </div>
-
-            <div class="flex items-center gap-3">
-                <div class="hidden items-center gap-2.5 sm:flex">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-500/20 text-sm font-bold text-indigo-200 ring-1 ring-white/10">
-                        {{ strtoupper(substr($user->firstname ?? 'U', 0, 1)) }}
-                    </span>
-                    <span class="text-sm text-slate-200">{{ $user->firstname }}</span>
-                </div>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-white/30 hover:text-white">
-                        Keluar
-                    </button>
-                </form>
-            </div>
-        </div>
-    </header>
+    <x-user-header active="dashboard" />
 
     <section class="relative isolate overflow-hidden bg-slate-950 text-white">
         <div class="pointer-events-none absolute inset-0 -z-10">
@@ -71,7 +39,10 @@
                 <a href="#tiket" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-indigo-500 to-fuchsia-500 px-5 py-3 text-sm font-semibold text-white shadow-xl shadow-indigo-500/30 transition hover:-translate-y-0.5 hover:brightness-110">
                     Lihat Tiket Saya
                 </a>
-                <a href="{{ route('home') }}#event" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:border-white/30 hover:bg-white/10">
+                <a href="{{ route('tickets.index') }}" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:border-white/30 hover:bg-white/10">
+                    Beli Tiket
+                </a>
+                <a href="#event-berikutnya" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:border-white/30 hover:bg-white/10">
                     Jelajahi Event
                 </a>
             </div>
@@ -138,6 +109,73 @@
                 <p class="mt-1 text-xs text-slate-400">Transaksi lunas</p>
             </div>
         </div>
+
+        <section id="event-berikutnya" class="mt-10">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Next Event</p>
+                    <h2 class="mt-1 text-2xl font-extrabold tracking-tight">Event Berikutnya</h2>
+                    <p class="mt-1 text-sm text-slate-500">Tiket event yang masih tersedia untuk kamu pesan.</p>
+                </div>
+                <a href="{{ route('tickets.index') }}" class="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-indigo-600 transition hover:text-indigo-700">
+                    Lihat semua tiket
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                @forelse ($nextEvents as $event)
+                    @php
+                        $jenis = $event->jenis->value;
+                        $label = match ($jenis) {
+                            'student' => 'Student',
+                            'regular' => 'Regular',
+                            'vip' => 'VIP',
+                            default => ucfirst($jenis),
+                        };
+                        $accent = match ($jenis) {
+                            'student' => 'from-sky-500 to-cyan-500',
+                            'regular' => 'from-indigo-500 to-violet-500',
+                            'vip' => 'from-amber-500 to-orange-500',
+                            default => 'from-slate-500 to-slate-700',
+                        };
+                    @endphp
+                    <article class="flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10">
+                        <div class="relative h-24 bg-linear-to-br {{ $accent }} p-4">
+                            <div class="absolute -right-6 -top-8 h-24 w-24 rounded-full bg-white/10"></div>
+                            <div class="absolute -bottom-10 left-10 h-20 w-20 rounded-full bg-black/10"></div>
+                            <span class="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{{ $label }}</span>
+                            <span class="absolute right-4 top-4 rounded-full bg-black/25 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                                Stok {{ $event->stock }}
+                            </span>
+                        </div>
+                        <div class="flex flex-1 flex-col p-5">
+                            <h3 class="text-base font-bold leading-snug text-slate-900">
+                                {{ $event->deskripsi ?: 'Tiket '.$label }}
+                            </h3>
+                            <div class="mt-4 flex items-end justify-between border-t border-dashed border-slate-200 pt-4">
+                                <div>
+                                    <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Harga</p>
+                                    <p class="mt-0.5 text-lg font-extrabold text-slate-900">
+                                        Rp {{ number_format($event->harga, 0, ',', '.') }}
+                                    </p>
+                                </div>
+                                <a href="{{ route('tickets.show', $event) }}"
+                                   class="inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-600">
+                                    Pesan
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                @empty
+                    <div class="col-span-full rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+                        Belum ada event yang tersedia.
+                    </div>
+                @endforelse
+            </div>
+        </section>
 
         <section id="tiket" class="mt-10">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">

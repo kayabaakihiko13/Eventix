@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tickets;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -13,12 +14,19 @@ class UserController extends Controller
         $tickets = $this->mockTickets($user);
         $transactions = $this->mockTransactions();
 
+        $nextEvents = Tickets::where('status', true)
+            ->where('stock', '>', 0)
+            ->orderBy('ticket_id')
+            ->take(3)
+            ->get();
+
         $paidTransactions = collect($transactions)->where('status', 'Lunas');
 
         return view('user.dashboard', [
             'user' => $user,
             'tickets' => $tickets,
             'transactions' => $transactions,
+            'nextEvents' => $nextEvents,
             'ticketsCount' => count($tickets),
             'activeTicketsCount' => collect($tickets)->where('status', 'Aktif')->count(),
             'transactionsCount' => count($transactions),

@@ -10,7 +10,15 @@ class AuthController extends Controller
 {
     public function logout(Request $request): RedirectResponse
     {
-        $isAdmin = $request->user()?->isAdmin();
+        if (auth('crew')->check()) {
+            Auth::guard('crew')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('crew.login');
+        }
+
+        $isAdmin = auth('web')->user()?->isAdmin();
 
         Auth::guard('web')->logout();
         $request->session()->invalidate();

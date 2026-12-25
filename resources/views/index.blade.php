@@ -71,7 +71,7 @@
     {{-- Navbar --}}
     <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/85 backdrop-blur-xl">
         <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-            <a href="{{ route('home') }}" class="group flex items-center gap-2.5">
+            <a href="{{ auth()->check() ? $dashboardRoute : route('home') }}" class="group flex items-center gap-2.5">
                 <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-indigo-500 to-fuchsia-500 text-white shadow-lg shadow-indigo-500/30 transition group-hover:scale-105">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375Z" />
@@ -102,7 +102,7 @@
                     <a href="{{ url('/login') }}" class="rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-white/30 hover:text-white">
                         Masuk
                     </a>
-                    <a href="#event" class="rounded-xl bg-linear-to-r from-indigo-500 to-fuchsia-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110">
+                    <a href="{{ route('tickets.index') }}" class="rounded-xl bg-linear-to-r from-indigo-500 to-fuchsia-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110">
                         Pesan Tiket
                     </a>
                 @endauth
@@ -141,7 +141,7 @@
                     <a href="{{ url('/login') }}" class="rounded-xl border border-white/15 px-4 py-2.5 text-center text-sm font-medium text-slate-200">
                         Masuk
                     </a>
-                    <a href="#event" @click="open = false" class="rounded-xl bg-linear-to-r from-indigo-500 to-fuchsia-500 px-4 py-2.5 text-center text-sm font-semibold text-white">
+                    <a href="{{ route('tickets.index') }}" @click="open = false" class="rounded-xl bg-linear-to-r from-indigo-500 to-fuchsia-500 px-4 py-2.5 text-center text-sm font-semibold text-white">
                         Pesan Tiket
                     </a>
                 @endauth
@@ -345,7 +345,7 @@
                                 <p class="text-xs text-gray-400">Mulai dari</p>
                                 <p class="text-lg font-extrabold text-gray-900">{{ $event['price'] }}</p>
                             </div>
-                            <a href="#" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600">
+                            <a href="{{ route('tickets.index') }}" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600">
                                 Pesan
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
@@ -415,7 +415,7 @@
             <p class="mx-auto mt-3 max-w-xl text-sm text-indigo-100 sm:text-base">Temukan event impianmu sekarang dan dapatkan e-tiket instan tanpa antre panjang.</p>
 
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-                <a href="#event" class="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-3.5 text-sm font-semibold text-indigo-700 shadow-lg transition hover:-translate-y-0.5 hover:bg-indigo-50">
+                <a href="{{ route('tickets.index') }}" class="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-3.5 text-sm font-semibold text-indigo-700 shadow-lg transition hover:-translate-y-0.5 hover:bg-indigo-50">
                     Mulai Pesan Tiket
                 </a>
                 @auth
@@ -431,7 +431,7 @@
     <footer id="bantuan" class="border-t border-gray-200 bg-white">
         <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
             <div class="sm:col-span-2">
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5">
+                <a href="{{ auth()->check() ? $dashboardRoute : route('home') }}" class="flex items-center gap-2.5">
                     <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-indigo-500 to-fuchsia-500 text-white shadow-lg shadow-indigo-500/30">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375Z" />
