@@ -16,6 +16,16 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
+    if (auth('web')->check()) {
+        $user = auth('web')->user();
+
+        return redirect()->route($user->isAdmin() ? 'admin.dashboard' : 'dashboard');
+    }
+
+    if (auth('crew')->check()) {
+        return redirect()->route('crew.dashboard');
+    }
+
     return view('index');
 })->name('home');
 
