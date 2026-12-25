@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Crews;
 use App\Models\User;
 
 return [
@@ -42,6 +43,11 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        'crew' => [
+            'driver' => 'session',
+            'provider' => 'crews',
+        ],
     ],
 
     /*
@@ -65,6 +71,11 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        'crews' => [
+            'driver' => 'eloquent',
+            'model' => Crews::class,
         ],
 
         // 'users' => [

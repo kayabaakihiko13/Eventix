@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\CrewMiddleware;
+use App\Http\Middleware\UserMiddleware;
+use App\Models\User;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,8 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'user' => \App\Http\Middleware\UserMiddleware::class,
-            'admin' => \App\Http\Middleware\AdminMiddleware::class,
+            'user' => UserMiddleware::class,
+            'admin' => AdminMiddleware::class,
+            'crew' => CrewMiddleware::class,
         ]);
 
         $middleware->redirectGuestsTo(fn (Request $request) => $request->is('admin', 'admin/*')
@@ -24,7 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(function (Request $request) {
             $user = $request->user();
 
-            return $user instanceof \App\Models\User && $user->isAdmin()
+            return $user instanceof User && $user->isAdmin()
                 ? route('admin.dashboard')
                 : route('dashboard');
         });

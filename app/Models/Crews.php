@@ -3,33 +3,40 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Crews extends Model
+class Crews extends Authenticatable
 {
-    // buatkan model
     use HasFactory;
-    protected $table = "Crews";
+
+    protected $table = 'crews';
+
     protected $primaryKey = 'crew_id';
-    // primary key bertipe integer auto-increment
+
     public $incrementing = true;
+
     protected $keyType = 'int';
-    
-    // kolom yang boleh diisi secara massal
+
     protected $fillable = [
         'firstname',
         'lastname',
         'email',
         'username',
+        'password',
         'number_phone',
         'identity_file_path',
     ];
 
+    protected $hidden = [
+        'password',
+    ];
+
     public $timestamps = true;
-    // Casting tipe data kolom (opsional, menyesuaikan kebutuhan)
+
     protected function casts(): array
     {
         return [
+            'password' => 'hashed',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
         ];

@@ -26,7 +26,7 @@
 <main class="mx-auto mt-6 max-w-6xl p-6">
     <div>
         <h2 class="text-2xl font-semibold text-gray-900">Tambah Akun Crew</h2>
-        <p class="mt-1.5 text-sm text-gray-600">Lengkapi data akun dan file identitas crew Eventix.</p>
+        <p class="mt-1.5 text-sm text-gray-600">Lengkapi data akun dan file identitas crew Eventix. Crew dapat login di <span class="font-medium text-gray-900">/crew/login</span> untuk memverifikasi pembayaran.</p>
     </div>
 
     @if (session('success'))
@@ -96,6 +96,21 @@
                 @error('number_phone')
                     <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                 @enderror
+            </div>
+
+            <div>
+                <label for="password" class="mb-1.5 block text-sm font-medium text-gray-700">Password Crew</label>
+                <input id="password" type="password" name="password" required
+                       class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none">
+                @error('password')
+                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="password_confirmation" class="mb-1.5 block text-sm font-medium text-gray-700">Konfirmasi Password</label>
+                <input id="password_confirmation" type="password" name="password_confirmation" required
+                       class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none">
             </div>
 
             <div>

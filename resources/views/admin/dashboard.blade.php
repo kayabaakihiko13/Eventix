@@ -30,7 +30,7 @@
     <h2 class="text-2xl font-semibold">Halo, {{ $admin->firstname }}!</h2>
     <p class="mt-1 text-sm text-gray-600">{{ $admin->email }} &middot; {{ $admin->username }}</p>
 
-    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div class="rounded-lg bg-white p-6 shadow">
             <p class="text-sm text-gray-500">Total Crew</p>
             <p class="mt-1 text-3xl font-semibold">{{ $crewsCount }}</p>
@@ -40,17 +40,35 @@
             <p class="text-sm text-gray-500">Total Admin</p>
             <p class="mt-1 text-3xl font-semibold">{{ $adminsCount }}</p>
         </div>
+
+        <div class="rounded-lg bg-white p-6 shadow">
+            <p class="text-sm text-gray-500">Total Tiket</p>
+            <p class="mt-1 text-3xl font-semibold">{{ $ticketsCount }}</p>
+        </div>
     </div>
 
-    <div class="mt-6 flex items-center justify-between rounded-xl border border-gray-200 bg-white p-6">
-        <div>
-            <h3 class="text-base font-semibold text-gray-900">Kelola Crew</h3>
-            <p class="mt-1 text-sm text-gray-500">Tambah dan kelola data crew Eventix.</p>
+    <div class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div class="flex flex-col justify-between gap-4 rounded-xl border border-gray-200 bg-white p-6 sm:flex-row sm:items-center">
+            <div>
+                <h3 class="text-base font-semibold text-gray-900">Kelola Crew</h3>
+                <p class="mt-1 text-sm text-gray-500">Tambah dan kelola data crew Eventix.</p>
+            </div>
+            <a href="{{ route('admin.crews.index') }}"
+               class="w-fit rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-800">
+                Kelola Crew
+            </a>
         </div>
-        <a href="{{ route('admin.crews.index') }}"
-           class="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-800">
-            Kelola Sekarang
-        </a>
+
+        <div class="flex flex-col justify-between gap-4 rounded-xl border border-gray-200 bg-white p-6 sm:flex-row sm:items-center">
+            <div>
+                <h3 class="text-base font-semibold text-gray-900">Kelola Tiket</h3>
+                <p class="mt-1 text-sm text-gray-500">Atur jenis tiket, harga, dan kuota.</p>
+            </div>
+            <a href="{{ route('admin.tickets.index') }}"
+               class="w-fit rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-800">
+                Kelola Tiket
+            </a>
+        </div>
     </div>
 
     <section class="mt-6 overflow-hidden rounded-lg bg-white shadow">
